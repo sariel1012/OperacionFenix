@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Operación Fénix · Plataforma de Reconstrucción Inteligente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --bg-primary: #080f1d;
+            --bg-secondary: #0f1a2e;
+            --gold: #f5b342;
+            --gold-light: #ffd700;
+            --blue-accent: #4f98e6;
+            --orange: #ff7b24;
+            --green: #22c55e;
+            --cyan: #06b6d4;
+            --text-primary: #e8f2ff;
+            --text-secondary: #8bb5e6;
+            --card-bg: rgba(15, 25, 45, 0.7);
+            --border-subtle: rgba(255, 180, 50, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(245, 179, 66, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(79, 152, 230, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(34, 197, 94, 0.04) 0%, transparent 50%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp 8s infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .dashboard-unified {
+            position: relative;
+            z-index: 1;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ===== BANNER PRINCIPAL ===== */
+        .project-banner {
+            background: linear-gradient(135deg, #1a2f4a 0%, #0f1f33 100%);
+            border-radius: 2rem;
+            padding: 1.2rem 2.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 180, 50, 0.25);
+            box-shadow: 0 0 40px rgba(255, 150, 30, 0.08), inset 0 1px 0 rgba(255, 200, 100, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .brand-left .icon {
+            font-size: 2.4rem;
+            color: #f5b342;
+            filter: drop-shadow(0 0 20px rgba(255, 180, 50, 0.3));
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 40px rgba(245, 179, 66, 0.6)); }
+            50% { filter: drop-shadow(0 0 60px rgba(245, 179, 66, 0.9)); }
+        }
+
+        .brand-left .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b342 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-left .subtitle {
+            font-size: 0.85rem;
+            color: #8bb5d6;
+            font-weight: 300;
+        }
+
+        .badge-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge-container .badge {
+            background: rgba(255, 180, 50, 0.12);
+            border: 1px solid rgba(255, 180, 50, 0.2);
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #f5d08a;
+        }
+
+        /* ===== PESTAÑAS ===== */
+        .nav-tabs-custom {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: rgba(18, 24, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(70, 150, 255, 0.2);
+            border-radius: 3rem;
+            padding: 0.6rem 1.8rem;
+            color: #b8d4f5;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab.active {
+            background: #ff7b24;
+            border-color: #ff944c;
+            color: #000;
+            box-shadow: 0 0 18px #ff7b24aa;
+        }
+
+        .nav-tab.water-tab.active {
+            background: #06b6d4;
+            border-color: #22d3ee;
+            box-shadow: 0 0 18px #06b6d4aa;
+        }
+
+        .nav-tab.explorer-tab.active {
+            background: #1f6aac;
+            border-color: #4f98e6;
+            box-shadow: 0 0 18px #1f6aacaa;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* ===== PÁGINA DE INICIO ===== */
+        .home-description {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            margin-bottom: 2rem;
+            line-height: 1.9;
+            color: #c8daf0;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        .home-description .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .home-description h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b342 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .home-description p {
+            text-align: left;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .home-description .vision-text {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #f5d08a;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 180, 50, 0.2);
+        }
+
+        .quick-stats {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .quick-stat-item {
+            text-align: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .quick-stat-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(245, 179, 66, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .quick-stat-item .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .quick-stat-item .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .access-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-access {
+            background: linear-gradient(135deg, #1a3f63 0%, #0f2a45 100%);
+            border: 1px solid rgba(79, 152, 230, 0.4);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            border: 1px solid rgba(79, 152, 230, 0.4);
+        }
+
+        .btn-access:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(79, 152, 230, 0.3);
+            border-color: var(--gold);
+            color: white;
+        }
+
+        .btn-access.robot-btn {
+            background: linear-gradient(135deg, #ff7b24 0%, #cc5500 100%);
+            border-color: rgba(255, 123, 36, 0.6);
+            box-shadow: 0 8px 25px rgba(255, 123, 36, 0.3);
+        }
+
+        .btn-access.robot-btn:hover {
+            box-shadow: 0 15px 40px rgba(255, 123, 36, 0.5);
+        }
+
+        .btn-access.explorer-btn {
+            background: linear-gradient(135deg, #1f6aac 0%, #154a7a 100%);
+            border-color: rgba(79, 152, 230, 0.5);
+            box-shadow: 0 8px 25px rgba(79, 152, 230, 0.2);
+        }
+
+        .btn-access.explorer-btn:hover {
+            box-shadow: 0 15px 40px rgba(79, 152, 230, 0.4);
+        }
+
+        .btn-access.water-btn {
+            background: linear-gradient(135deg, #06b6d4 0%, #047857 100%);
+            border-color: rgba(34, 197, 94, 0.5);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.25);
+        }
+
+        .btn-access.water-btn:hover {
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.45);
+        }
+
+        /* ===== TARJETAS ROBOT ===== */
+        .stat-card {
+            background: rgba(20, 28, 45, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.3rem 1rem;
+            border: 1px solid rgba(70, 130, 220, 0.25);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            height: 100%;
+        }
+
+        .stat-icon {
+            font-size: 2.2rem;
+            color: #ff8c42;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #8bb5e6;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .btn-tech {
+            border-radius: 2.5rem;
+            font-weight: 600;
+            padding: 0.5rem 1.3rem;
+        }
+
+        .btn-orange {
+            background: #ff7b24;
+            color: #000;
+            border: none;
+            box-shadow: 0 0 14px #ff7b24aa;
+        }
+
+        .chart-container {
+            background: rgba(18, 24, 38, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            padding: 1.2rem;
+            height: 260px;
+        }
+
+        .control-panel {
+            background: rgba(15, 20, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(255, 140, 66, 0.3);
+        }
+
+        /* ===== EXPLORER ===== */
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel {
+            background: rgba(6, 16, 30, 0.5);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(60, 130, 210, 0.15);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .kpi-card {
+            background: rgba(6, 16, 30, 0.4);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(60, 130, 210, 0.1);
+        }
+
+        /* ===== ESTACIÓN HÍDRICA ===== */
+        .water-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .water-header .water-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+
+        .estadoItem {
+            background: rgba(6, 182, 212, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .water-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .water-card {
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .water-card h3 {
+            color: #22d3ee;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .water-card .valor {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e8f2ff;
+        }
+
+        .water-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .water-panel {
+            background: rgba(6, 16, 30, 0.5);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .water-panel h2 {
+            color: #22d3ee;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .water-panel ul {
+            list-style: none;
+        }
+
+        .water-panel ul li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        .sistema-flujo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(6, 182, 212, 0.05);
+            border-radius: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .elemento {
+            background: rgba(6, 182, 212, 0.15);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.5rem;
+            min-width: 70px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .elemento p {
+            font-size: 0.7rem;
+            margin-top: 0.3rem;
+            color: #8bb5d6;
+        }
+
+        .tuberia {
+            width: 30px;
+            height: 3px;
+            background: #06b6d4;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 1000px) {
+            .explorer-grid, .water-grid {
+                grid-template-columns: 1fr;
+            }
+            .water-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .water-cards {
+                grid-template-columns: 1fr;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .home-description {
+                padding: 1.5rem;
+                font-size: 0.9rem;
+            }
+            .home-description h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <div class="dashboard-unified">
+        <!-- BANNER -->
+        <div class="project-banner">
+            <div class="brand-left">
+                <span class="icon"><i class="fas fa-fire"></i></span>
+                <div>
+                    <div class="title">Operación Fénix</div>
+                    <div class="subtitle">Plataforma de Reconstrucción Inteligente · Nueva Venezuela</div>
+                </div>
+            </div>
+            <div class="badge-container">
+                <span class="badge"><i class="fas fa-check-circle"></i> Sistema activo</span>
+                <span class="badge"><i class="fas fa-database"></i> 3 Estaciones</span>
+            </div>
+        </div>
+
+        <!-- PESTAÑAS -->
+        <div class="nav-tabs-custom">
+            <div class="nav-tab active" data-tab="homeTab"><i class="fas fa-home"></i> Inicio</div>
+            <div class="nav-tab" data-tab="robotTab"><i class="fas fa-robot"></i> Robot de Rescate</div>
+            <div class="nav-tab explorer-tab" data-tab="explorerTab"><i class="fas fa-satellite"></i> Explorer Analytics</div>
+            <div class="nav-tab water-tab" data-tab="waterTab"><i class="fas fa-water"></i> Recursos Hídricos</div>
+        </div>
+
+        <!-- ========== TAB: INICIO ========== -->
+        <div class="tab-pane active" id="homeTab">
+            <div class="home-description">
+                <h2><i class="fas fa-fire"></i> ¿Qué es Operación Fénix?</h2>
+                <p>
+                    <span class="highlight">Operación Fénix</span> es un proyecto tecnológico integral concebido como una 
+                    respuesta innovadora para contribuir, de manera coordinada e inteligente, al proceso de 
+                    <span class="highlight">reconstrucción de la Nueva Venezuela</span> tras una catástrofe de gran magnitud. 
+                    Su propósito es integrar <span class="highlight">tecnología, automatización y análisis de datos</span> 
+                    para optimizar las labores de recuperación de las zonas afectadas, reduciendo significativamente 
+                    los tiempos de respuesta y aumentando la eficiencia en la toma de decisiones.
+                </p>
+                <p>
+                    El sistema está conformado por <span class="highlight">cinco bases robóticas especializadas</span>, 
+                    cada una diseñada para desempeñar funciones estratégicas dentro del proceso de restauración de 
+                    la infraestructura, los servicios esenciales y el apoyo a la población. Estas bases trabajan de 
+                    forma sincronizada, compartiendo información y ejecutando tareas de manera colaborativa para 
+                    garantizar una intervención organizada y efectiva.
+                </p>
+                <p>
+                    Uno de los aspectos más innovadores de Operación Fénix es su 
+                    <span class="highlight">plataforma central de gestión de datos</span>, la cual recopila, procesa 
+                    y visualiza en tiempo real el avance de las operaciones realizadas por cada base robótica. Este 
+                    monitoreo continuo permite conocer el estado de cada misión, identificar prioridades, redistribuir 
+                    recursos cuando sea necesario y generar análisis precisos para apoyar la planificación estratégica 
+                    durante todas las etapas de la reconstrucción.
+                </p>
+                <p>
+                    Mediante el uso de <span class="highlight">inteligencia artificial, robótica y análisis de datos</span>, 
+                    Operación Fénix transforma la información obtenida en decisiones inteligentes, permitiendo anticipar 
+                    necesidades, optimizar recursos y acelerar el cumplimiento de los objetivos del proyecto. Su enfoque 
+                    integra innovación, eficiencia y sostenibilidad, convirtiéndose en una solución tecnológica capaz de 
+                    responder a escenarios de emergencia con rapidez, precisión y coordinación.
+                </p>
+                <p class="vision-text">
+                    <i class="fas fa-fire"></i> Más que un sistema robótico, <span class="highlight">Operación Fénix</span> 
+                    representa una visión de resiliencia y transformación, donde la tecnología se convierte en el motor 
+                    que impulsa el renacer de las ciudades afectadas y fortalece el camino hacia una nación más segura, 
+                    moderna y preparada para enfrentar futuros desafíos. <i class="fas fa-fire"></i>
+                </p>
+            </div>
+
+            <div class="quick-stats">
+                <div class="quick-stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Bases robóticas</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Monitoreo continuo</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="stat-number">IA</div>
+                    <div class="stat-label">Inteligencia artificial</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Sectores activos</div>
+                </div>
+                <div class="quick-stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Estaciones agua</div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:1.5rem;">
+                <p style="color:#8bb5e6; margin-bottom:1rem;">Selecciona un dashboard para comenzar el monitoreo:</p>
+            </div>
+            <div class="access-buttons">
+                <button class="btn-access robot-btn" onclick="switchTab('robotTab')">
+                    <i class="fas fa-robot"></i> Robot de Rescate
+                </button>
+                <button class="btn-access explorer-btn" onclick="switchTab('explorerTab')">
+                    <i class="fas fa-satellite"></i> Explorer Analytics
+                </button>
+                <button class="btn-access water-btn" onclick="switchTab('waterTab')">
+                    <i class="fas fa-water"></i> Recursos Hídricos
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== TAB: ROBOT DE RESCATE ========== -->
+        <div class="tab-pane" id="robotTab">
+            <div class="row g-3 mb-3" id="robotStatsRow"></div>
+            <div class="control-panel">
+                <div class="row g-2">
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-orange w-100" id="btnDetectado"><i class="bi bi-plus-circle"></i> Detectado</button></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-orange w-100" id="btnLevantado"><i class="bi bi-arrow-up-circle"></i> Levantado</button></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-orange w-100" id="btnTransportado"><i class="bi bi-truck"></i> Transportado</button></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-orange w-100" id="btnDepositado"><i class="bi bi-check-circle"></i> Depositado</button></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-outline-light w-100" id="btnObstaculo"><i class="bi bi-exclamation-triangle"></i> Obstáculo</button></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-tech btn-outline-light w-100" id="btnViaje"><i class="bi bi-arrow-repeat"></i> Viaje</button></div>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-3 align-items-center">
+                    <button class="btn btn-sm btn-outline-light" id="btnFallo"><i class="bi bi-x-octagon"></i> Fallo</button>
+                    <span>🔋 Batería</span>
+                    <button class="btn btn-sm btn-outline-light" id="battDown">−</button>
+                    <input type="range" id="batterySlider" min="0" max="100" value="87" style="width:100px;">
+                    <button class="btn btn-sm btn-outline-light" id="battUp">+</button>
+                    <label>📏 Distancia (m)</label>
+                    <input type="number" id="distanciaInput" value="124.5" step="0.1" style="width:90px;">
+                    <button class="btn btn-sm btn-success" id="cronoStart"><i class="bi bi-play-fill"></i></button>
+                    <button class="btn btn-sm btn-warning" id="cronoPause"><i class="bi bi-pause-fill"></i></button>
+                    <button class="btn btn-sm btn-danger" id="cronoReset"><i class="bi bi-stop-fill"></i></button>
+                    <span class="fw-bold" id="cronoTimer">00:00:00</span>
+                    <button class="btn btn-outline-warning btn-sm" id="randomDataBtn"><i class="bi bi-shuffle"></i> Aleatorio</button>
+                    <button class="btn btn-outline-danger btn-sm" id="resetRobotBtn"><i class="bi bi-arrow-counterclockwise"></i> Reiniciar</button>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-6"><div class="chart-container"><canvas id="chartBarras"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><canvas id="chartCircular"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><canvas id="chartLinea"></canvas></div></div>
+                <div class="col-lg-6"><div class="chart-container"><canvas id="chartBateria"></canvas></div></div>
+            </div>
+            <div class="mt-4 d-flex justify-content-between">
+                <h5>Historial Robot</h5>
+                <button class="btn btn-sm btn-outline-light" id="clearHistoryBtn">Limpiar</button>
+            </div>
+            <div class="table-responsive" style="max-height:200px; overflow-y:auto;">
+                <table class="table table-dark table-striped">
+                    <thead><tr><th>Hora</th><th>Acción</th><th>Valor</th></tr></thead>
+                    <tbody id="robotHistoryBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========== TAB: EXPLORER ========== -->
+        <div class="tab-pane" id="explorerTab">
+            <div class="explorer-grid">
+                <div class="panel">
+                    <h5><i class="fas fa-chart-pie"></i> Estadísticas detalladas</h5>
+                    <div id="explorerStats"></div>
+                </div>
+                <div class="panel">
+                    <h5><i class="fas fa-chart-bar"></i> Distribución por sector <small id="chartTimestamp"></small></h5>
+                    <div id="explorerChart" style="height:200px; display:flex; align-items:flex-end; gap:8px;"></div>
+                </div>
+                <div class="panel">
+                    <h5><i class="fas fa-list-ul"></i> Actividad reciente</h5>
+                    <div id="explorerLog"></div>
+                </div>
+            </div>
+            <div class="kpi-grid" id="explorerKpi"></div>
+            <div class="d-flex gap-2 mt-3 justify-content-end">
+                <button class="btn btn-primary" id="scanBtn"><i class="fas fa-scan"></i> Escanear sector</button>
+                <button class="btn btn-danger" id="emergencyBtn"><i class="fas fa-exclamation-triangle"></i> Emergencia</button>
+                <button class="btn btn-outline-light" id="resetExplorerBtn"><i class="fas fa-undo-alt"></i> Reiniciar</button>
+            </div>
+        </div>
+
+        <!-- ========== TAB: RECURSOS HÍDRICOS ========== -->
+        <div class="tab-pane" id="waterTab">
+            <div class="water-header">
+                <div class="water-title"><i class="fas fa-water"></i> Estación Inteligente de Gestión de Recursos Hídricos</div>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <span class="estadoItem">🌐 Sistema: <strong>EN LÍNEA</strong></span>
+                    <span class="estadoItem">📡 Comunicación: <strong>ESTABLE</strong></span>
+                    <span class="estadoItem">☀ Panel Solar: <strong>ACTIVO</strong></span>
+                </div>
+            </div>
+
+            <div class="water-cards">
+                <div class="water-card">
+                    <h3>💧 Nivel del Tanque</h3>
+                    <div class="valor" id="nivelTanque">82%</div>
+                    <div class="progress mt-2" style="height:8px; border-radius:4px;">
+                        <div class="progress-bar bg-info" style="width:82%;"></div>
+                    </div>
+                </div>
+                <div class="water-card">
+                    <h3>🌧 Agua Recolectada</h3>
+                    <div class="valor" id="aguaRecolectada">125 L</div>
+                </div>
+                <div class="water-card">
+                    <h3>🚰 Calidad del Agua</h3>
+                    <div class="valor text-success" id="calidadAgua">BUENA</div>
+                </div>
+                <div class="water-card">
+                    <h3>⚡ Estado del Sistema</h3>
+                    <div class="valor text-success" id="estadoSistema">NORMAL</div>
+                </div>
+                <div class="water-card">
+                    <h3>🔋 Energía Solar</h3>
+                    <div class="valor" id="energiaSolar">96%</div>
+                </div>
+                <div class="water-card">
+                    <h3>🚿 Consumo</h3>
+                    <div class="valor" id="consumoAgua">18 L/min</div>
+                </div>
+            </div>
+
+            <div class="water-grid">
+                <div class="water-panel">
+                    <h2>Sensores</h2>
+                    <ul>
+                        <li>🟢 Sensor de Nivel</li>
+                        <li>🟢 Sensor de Lluvia</li>
+                        <li>🟢 Sensor de Flujo</li>
+                        <li>🟢 Calidad del Agua</li>
+                        <li>🟢 Servo de Válvula</li>
+                        <li>🟢 Comunicación</li>
+                    </ul>
+                </div>
+                <div class="water-panel">
+                    <h2>Actuadores</h2>
+                    <ul>
+                        <li>🚰 Válvula: <strong>ABIERTA</strong></li>
+                        <li>🌧 Canaletas: <strong>ACTIVAS</strong></li>
+                        <li>🔄 Bomba: <strong>APAGADA</strong></li>
+                    </ul>
+                    <br>
+                    <h2>🚨 Alertas</h2>
+                    <p style="color:#22c55e;">✔ Sistema funcionando correctamente.</p>
+                </div>
+                <div class="water-panel">
+                    <h2>Pronóstico Climático</h2>
+                    <p>🌧 Posible lluvia durante la próxima hora.</p>
+                    <br>
+                    <h2>Recomendación</h2>
+                    <ul>
+                        <li>✔ Abrir canaletas</li>
+                        <li>✔ Preparar tanque</li>
+                        <li>✔ Activar captación</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sistema-flujo">
+                <div class="elemento">🌧<p>Lluvia</p></div>
+                <div class="tuberia"></div>
+                <div class="elemento">🧹<p>Filtro</p></div>
+                <div class="tuberia"></div>
+                <div class="elemento">⚙<p>Válvula</p></div>
+                <div class="tuberia"></div>
+                <div class="elemento">💧<p>Tanque</p></div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <button class="btn btn-info" id="simularLluvia"><i class="fas fa-cloud-rain"></i> Simular Lluvia</button>
+                <button class="btn btn-outline-light" id="resetWaterBtn"><i class="fas fa-undo-alt"></i> Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ===== PARTÍCULAS =====
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = (Math.random() * 100) + '%';
+                particle.style.animationDelay = (Math.random() * 8) + 's';
+                particle.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                container.appendChild(particle);
+            }
+
+            // ===== ESTADO ROBOT =====
+            const robot = {
+                detectados: 23, levantados: 19, transportados: 18, depositados: 15,
+                fallidos: 2, obstaculos: 7, viajes: 12, bateria: 87, distancia: 124.5,
+                tiempoSegundos: 0, cronoActivo: false, cronoInterval: null, historial: []
+            };
+            let chartBar, chartPie, chartLine, chartBattery;
+
+            // ===== ESTADO EXPLORER =====
+            let escombrosExp = 5, personasExp = 2, scanCount = 2;
+            const SECTOR_NAMES = ['A1','A2','B1','B2','C1','C2','D1','D2'];
+            let explorerLog = [];
+
+            // ===== ESTADO HÍDRICO =====
+            let nivelTanque = 82, aguaRecolectada = 125, energiaSolar = 96, consumoAgua = 18;
+
+            function nowTime() { return new Date().toLocaleTimeString('es-ES', { hour:'2-digit', minute:'2-digit', second:'2-digit' }); }
+            function formatTime(sec) { const h=Math.floor(sec/3600).toString().padStart(2,'0'); const m=Math.floor((sec%3600)/60).toString().padStart(2,'0'); const s=Math.floor(sec%60).toString().padStart(2,'0'); return `${h}:${m}:${s}`; }
+
+            // ========== FUNCIÓN PARA CAMBIAR PESTAÑAS ==========
+            window.switchTab = function(tabId) {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                const tabButton = document.querySelector(`[data-tab="${tabId}"]`);
+                if (tabButton) tabButton.classList.add('active');
+            };
+
+            // ========== ROBOT ==========
+            function calcEficiencia() { return robot.detectados===0 ? 0 : Math.round((robot.depositados/robot.detectados)*100); }
+            function renderRobotStats() {
+                const eff = calcEficiencia();
+                const stats = [
+                    {icon:'bi-bricks',label:'Detectados',val:robot.detectados},{icon:'bi-check2-circle',label:'Levantados',val:robot.levantados},
+                    {icon:'bi-truck',label:'Transportados',val:robot.transportados},{icon:'bi-recycle',label:'Depositados',val:robot.depositados},
+                    {icon:'bi-x-circle',label:'Fallidos',val:robot.fallidos},{icon:'bi-graph-up',label:'Eficiencia %',val:eff+'%'},
+                    {icon:'bi-battery-charging',label:'Batería',val:robot.bateria+'%'},{icon:'bi-signpost',label:'Distancia (m)',val:robot.distancia.toFixed(1)},
+                    {icon:'bi-exclamation-diamond',label:'Obstáculos',val:robot.obstaculos},{icon:'bi-arrow-repeat',label:'Viajes',val:robot.viajes},
+                    {icon:'bi-stopwatch',label:'Tiempo',val:formatTime(robot.tiempoSegundos)}
+                ];
+                document.getElementById('robotStatsRow').innerHTML = stats.map(s=>`
+                    <div class="col-lg-2 col-md-3 col-6 mb-2"><div class="stat-card"><i class="bi ${s.icon} stat-icon"></i><div class="stat-value">${s.val}</div><div class="stat-label">${s.label}</div></div></div>
+                `).join('');
+                document.getElementById('cronoTimer').textContent = formatTime(robot.tiempoSegundos);
+                document.getElementById('batterySlider').value = robot.bateria;
+                document.getElementById('distanciaInput').value = robot.distancia;
+                updateCharts();
+                renderRobotHistory();
+            }
+            function addRobotHistory(accion, valor) { robot.historial.unshift({hora:nowTime(),accion,valor}); if(robot.historial.length>25) robot.historial.pop(); renderRobotHistory(); }
+            function renderRobotHistory() { document.getElementById('robotHistoryBody').innerHTML = robot.historial.map(h=>`<tr><td>${h.hora}</td><td>${h.accion}</td><td>${h.valor}</td></tr>`).join(''); }
+            function updateCharts() {
+                if(!chartBar) return;
+                chartBar.data.datasets[0].data = [robot.detectados, robot.levantados, robot.transportados, robot.depositados]; chartBar.update();
+                chartPie.data.datasets[0].data = [robot.levantados, Math.max(0,robot.detectados-robot.levantados)]; chartPie.update();
+                chartLine.data.labels.push(nowTime()); chartLine.data.datasets[0].data.push(calcEficiencia());
+                if(chartLine.data.labels.length>8){chartLine.data.labels.shift(); chartLine.data.datasets[0].data.shift();} chartLine.update();
+                chartBattery.data.datasets[0].data = [robot.bateria]; chartBattery.update();
+            }
+
+            // ========== EXPLORER ==========
+            function renderExplorer() {
+                const total = escombrosExp + personasExp;
+                document.getElementById('explorerStats').innerHTML = `
+                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;"><span>Escombros:</span> <strong style="color:#f5b342;">${escombrosExp}</strong></div>
+                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;"><span>Personas:</span> <strong style="color:#f5b342;">${personasExp}</strong></div>
+                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;"><span>Total:</span> <strong>${total}</strong></div>
+                `;
+                document.getElementById('explorerKpi').innerHTML = `
+                    <div class="kpi-card"><div class="stat-value">${total}</div><small>Total</small></div>
+                    <div class="kpi-card"><div class="stat-value">${escombrosExp>0?Math.round((personasExp/escombrosExp)*100):0}%</div><small>Efectividad</small></div>
+                    <div class="kpi-card"><div class="stat-value">${(total/8).toFixed(1)}</div><small>Densidad</small></div>
+                    <div class="kpi-card"><div class="stat-value">${scanCount}</div><small>Escaneos</small></div>
+                    <div class="kpi-card"><div class="stat-value">${personasExp>=6?'ALTO':personasExp>=3?'MEDIO':'BAJO'}</div><small>Riesgo</small></div>
+                `;
+                document.getElementById('chartTimestamp').textContent = `actualizado ${nowTime()}`;
+                const chartDiv = document.getElementById('explorerChart');
+                const maxVal = Math.max(1, total);
+                chartDiv.innerHTML = SECTOR_NAMES.map((s,i)=>{
+                    const val = Math.floor(total*(i+1)/36);
+                    return `<div style="flex:1;text-align:center;"><div style="height:${Math.max(4,(val/maxVal)*160)}px;background:#4f98e6;border-radius:4px;width:70%;margin:0 auto;"></div><small>${s}</small></div>`;
+                }).join('');
+                document.getElementById('explorerLog').innerHTML = explorerLog.slice(0,8).map(e=>`<div><small>${e.time}</small> ${e.msg}</div>`).join('');
+            }
+            function addExplorerLog(msg) { explorerLog.unshift({time:nowTime(),msg}); if(explorerLog.length>30) explorerLog.pop(); renderExplorer(); }
+
+            // ========== HÍDRICO ==========
+            function renderWater() {
+                document.getElementById('nivelTanque').textContent = nivelTanque + '%';
+                document.getElementById('aguaRecolectada').textContent = aguaRecolectada + ' L';
+                document.getElementById('energiaSolar').textContent = energiaSolar + '%';
+                document.getElementById('consumoAgua').textContent = consumoAgua + ' L/min';
+                const progBar = document.querySelector('#waterTab .progress-bar');
+                if(progBar) progBar.style.width = nivelTanque + '%';
+            }
+
+            // ========== CRONO ==========
+            function startCrono() { if(robot.cronoActivo) return; robot.cronoActivo=true; robot.cronoInterval=setInterval(()=>{robot.tiempoSegundos++; renderRobotStats();},1000); renderRobotStats(); }
+            function pauseCrono() { robot.cronoActivo=false; clearInterval(robot.cronoInterval); renderRobotStats(); }
+            function resetCrono() { pauseCrono(); robot.tiempoSegundos=0; renderRobotStats(); }
+
+            // ========== EVENTOS ==========
+            function bindRobotEvents() {
+                document.getElementById('btnDetectado').onclick = ()=>{ robot.detectados++; addRobotHistory('Escombro detectado',robot.detectados); renderRobotStats(); };
+                document.getElementById('btnLevantado').onclick = ()=>{ robot.levantados = Math.min(robot.detectados, robot.levantados+1); addRobotHistory('Escombro levantado',robot.levantados); renderRobotStats(); };
+                document.getElementById('btnTransportado').onclick = ()=>{ robot.transportados = Math.min(robot.levantados, robot.transportados+1); addRobotHistory('Transportado',robot.transportados); renderRobotStats(); };
+                document.getElementById('btnDepositado').onclick = ()=>{ robot.depositados = Math.min(robot.transportados, robot.depositados+1); addRobotHistory('Depositado',robot.depositados); renderRobotStats(); };
+                document.getElementById('btnObstaculo').onclick = ()=>{ robot.obstaculos++; addRobotHistory('Obstáculo',robot.obstaculos); renderRobotStats(); };
+                document.getElementById('btnViaje').onclick = ()=>{ robot.viajes++; addRobotHistory('Viaje',robot.viajes); renderRobotStats(); };
+                document.getElementById('btnFallo').onclick = ()=>{ robot.fallidos++; addRobotHistory('Fallo',robot.fallidos); renderRobotStats(); };
+                document.getElementById('battUp').onclick = ()=>{ robot.bateria=Math.min(100,robot.bateria+1); addRobotHistory('Batería',robot.bateria+'%'); renderRobotStats(); };
+                document.getElementById('battDown').onclick = ()=>{ robot.bateria=Math.max(0,robot.bateria-1); addRobotHistory('Batería',robot.bateria+'%'); renderRobotStats(); };
+                document.getElementById('batterySlider').oninput = (e)=>{ robot.bateria=parseInt(e.target.value); addRobotHistory('Batería',robot.bateria+'%'); renderRobotStats(); };
+                document.getElementById('distanciaInput').oninput = (e)=>{ robot.distancia=parseFloat(e.target.value)||0; addRobotHistory('Distancia',robot.distancia.toFixed(1)); renderRobotStats(); };
+                document.getElementById('cronoStart').onclick = startCrono;
+                document.getElementById('cronoPause').onclick = pauseCrono;
+                document.getElementById('cronoReset').onclick = resetCrono;
+                document.getElementById('randomDataBtn').onclick = ()=>{
+                    robot.detectados=Math.floor(Math.random()*40)+10; robot.levantados=Math.floor(Math.random()*robot.detectados);
+                    robot.transportados=Math.floor(Math.random()*robot.levantados); robot.depositados=Math.floor(Math.random()*robot.transportados);
+                    robot.fallidos=Math.floor(Math.random()*5); robot.obstaculos=Math.floor(Math.random()*15); robot.viajes=Math.floor(Math.random()*20);
+                    robot.bateria=Math.floor(Math.random()*70)+25; robot.distancia=Math.floor(Math.random()*300); addRobotHistory('Aleatorio','-'); renderRobotStats();
+                };
+                document.getElementById('resetRobotBtn').onclick = ()=>{
+                    Object.assign(robot,{detectados:0,levantados:0,transportados:0,depositados:0,fallidos:0,obstaculos:0,viajes:0,bateria:100,distancia:0});
+                    pauseCrono(); robot.tiempoSegundos=0; robot.historial=[]; addRobotHistory('Reinicio','0'); renderRobotStats();
+                };
+                document.getElementById('clearHistoryBtn').onclick = ()=>{ robot.historial=[]; renderRobotHistory(); };
+            }
+
+            function bindExplorerEvents() {
+                document.getElementById('scanBtn').onclick = ()=>{
+                    escombrosExp+=Math.floor(Math.random()*5)+1; personasExp+=Math.floor(Math.random()*3); scanCount++;
+                    addExplorerLog(`Escaneo: +${Math.floor(Math.random()*5)+1} escombros, +${Math.floor(Math.random()*3)} personas`); renderExplorer();
+                };
+                document.getElementById('emergencyBtn').onclick = ()=>{
+                    escombrosExp+=Math.floor(Math.random()*6)+4; personasExp+=Math.floor(Math.random()*4)+2; scanCount++;
+                    addExplorerLog('🚨 EMERGENCIA: datos críticos'); renderExplorer();
+                };
+                document.getElementById('resetExplorerBtn').onclick = ()=>{
+                    escombrosExp=0; personasExp=0; scanCount=0; explorerLog=[]; addExplorerLog('Reinicio completo'); renderExplorer();
+                };
+            }
+
+            function bindWaterEvents() {
+                document.getElementById('simularLluvia').onclick = ()=>{
+                    nivelTanque = Math.min(100, nivelTanque + Math.floor(Math.random()*10)+5);
+                    aguaRecolectada += Math.floor(Math.random()*20)+10;
+                    consumoAgua = Math.floor(Math.random()*10)+12;
+                    energiaSolar = Math.max(70, energiaSolar - Math.floor(Math.random()*5));
+                    renderWater();
+                };
+                document.getElementById('resetWaterBtn').onclick = ()=>{
+                    nivelTanque = 50; aguaRecolectada = 0; energiaSolar = 100; consumoAgua = 0;
+                    renderWater();
+                };
+            }
+
+            // Pestañas
+            document.querySelectorAll('.nav-tab').forEach(tab=>{
+                tab.addEventListener('click', ()=>{
+                    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Inicializar gráficos
+            function initCharts() {
+                const ctxBar = document.getElementById('chartBarras').getContext('2d');
+                chartBar = new Chart(ctxBar, { type:'bar', data:{labels:['Detectados','Levantados','Transportados','Depositados'], datasets:[{data:[23,19,18,15], backgroundColor:['#f97316','#3b82f6','#22c55e','#a855f7']}]}, options:{responsive:true, maintainAspectRatio:false} });
+                const ctxPie = document.getElementById('chartCircular').getContext('2d');
+                chartPie = new Chart(ctxPie, { type:'doughnut', data:{labels:['Levantados','Resto'], datasets:[{data:[19,4], backgroundColor:['#ff8c42','#2d3a5e']}]}, options:{responsive:true, maintainAspectRatio:false} });
+                const ctxLine = document.getElementById('chartLinea').getContext('2d');
+                chartLine = new Chart(ctxLine, { type:'line', data:{labels:['Inicio'], datasets:[{label:'Eficiencia %',data:[65], borderColor:'#f97316'}]}, options:{responsive:true, maintainAspectRatio:false} });
+                const ctxBat = document.getElementById('chartBateria').getContext('2d');
+                chartBattery = new Chart(ctxBat, { type:'line', data:{labels:['Batería'], datasets:[{data:[87], borderColor:'#22c55e'}]}, options:{responsive:true, maintainAspectRatio:false} });
+            }
+
+            // Arranque
+            window.addEventListener('load', ()=>{
+                initCharts();
+                bindRobotEvents();
+                bindExplorerEvents();
+                bindWaterEvents();
+                renderRobotStats();
+                renderExplorer();
+                renderWater();
+                addRobotHistory('Sistema iniciado', 'Operación Fénix');
+                addExplorerLog('🔥 Operación Fénix activa');
+            });
+        })();
+    </script>
+</body>
+</html>
